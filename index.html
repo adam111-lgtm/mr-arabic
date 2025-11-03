@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>إيهاب سليمان — مدرس لغة عربية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --accent: #0b6e4f;
+        --muted: #6b7280;
+        --bg: #f7faf9;
+        --card: #ffffff;
+        --glass: rgba(255, 255, 255, 0.6);
+      }
+      * {
+        box-sizing: border-box;
+        font-family: "Cairo", system-ui, Arial;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        color: #0f1724;
+        background: var(--bg);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      header {
+        background: linear-gradient(180deg, var(--card), var(--glass));
+        backdrop-filter: blur(6px);
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      /* Navbar */
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #0ea37a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 20px;
+      }
+      nav ul {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .cta {
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+
+      /* Hero */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 32px;
+        align-items: center;
+        padding: 48px 0;
+      }
+      .hero-left h1 {
+        font-size: 34px;
+        margin: 0 0 8px;
+      }
+      .sub {
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+      .cards {
+        display: flex;
+        gap: 12px;
+      }
+      .card {
+        background: var(--card);
+        padding: 14px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
+      }
+      .hero-right {
+        background: linear-gradient(
+          180deg,
+          rgba(11, 110, 79, 0.06),
+          rgba(14, 163, 122, 0.03)
+        );
+        padding: 20px;
+        border-radius: 14px;
+      }
+      .profile {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .avatar {
+        width: 88px;
+        height: 88px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.8));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--accent);
+        box-shadow: 0 6px 18px rgba(11, 110, 79, 0.12);
+      }
+      .meta {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* Sections */
+      section {
+        padding: 36px 0;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 22px;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      /* Services */
+      .services {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .service {
+        background: var(--card);
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
+      }
+
+      /* Lessons list */
+      .lessons {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+      .lesson {
+        background: linear-gradient(180deg, #ffffff, #fbffff);
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(11, 110, 79, 0.06);
+      }
+
+      /* Pricing */
+      .pricing {
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+      .price {
+        padding: 18px;
+        border-radius: 12px;
+        background: var(--card);
+        text-align: center;
+      }
+
+      /* Contact */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 20px;
+      }
+      form {
+        background: var(--card);
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #e6eef0;
+        margin-bottom: 12px;
+        font-size: 14px;
+      }
+      button {
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 0;
+        cursor: pointer;
+      }
+
+      footer {
+        padding: 24px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* Responsive */
+      @media (max-width: 880px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        nav ul {
+          display: none;
+        }
+      }
+
+      /* Small helpers */
+      .muted {
+        color: var(--muted);
+      }
+      .pill {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(11, 110, 79, 0.08);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <div class="logo">س</div>
+          <div>
+            <div style="font-weight: 700">إيهاب سليمان</div>
+            <div class="muted" style="font-size: 13px">
+              مدرس لغة عربية — دروس خصوصية أونلاين
+            </div>
+          </div>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#about">من أنا</a></li>
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#lessons">الدروس</a></li>
+            <li><a href="#pricing">الأسعار</a></li>
+            <li><a href="#contact" class="cta">احجز درس</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-left">
+          <h1>علّم العربية بسهولة مع إيهاب سليمان</h1>
+          <p class="sub">
+            دروس قواعد، تحسين النطق، قراءة وكتابة، وامتحانات — لجميع الأعمار
+            والمستويات. دروس أونلاين عبر زووم أو سكايب أو داخل الموقع.
+          </p>
+          <div class="cards">
+            <div class="card">
+              <div style="font-weight: 700">خبرة 20 سنوات</div>
+              <div class="muted">مع طلاب من المدارس </div>
+            </div>
+            <div class="card">
+              <div style="font-weight: 700">محتوى مخصص</div>
+              <div class="muted">خطة تعليمية لكل طالب</div>
+            </div>
+          </div>
+          <div style="margin-top: 22px">
+            <a href="#contact" class="cta">احجز الآن</a>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div class="profile">
+            <div class="avatar">س</div>
+            <div>
+              <div style="font-weight: 700"> إيهاب سليمان</div>
+              <div class="meta">مدرس لغة عربية — متخصص في النحو والتعبير</div>
+            </div>
+          </div>
+          <hr
+            style="
+              margin: 16px 0;
+              border: none;
+              border-top: 1px solid rgba(11, 110, 79, 0.06);
+            "
+          />
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <div class="pill">دروس أونلاين</div>
+            <div class="pill">مناهج حسب المستوى</div>
+            <div class="pill">مراجعات لاختبارات</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about">
+        <h2>من أنا</h2>
+        <p class="muted">
+          أنا إيهاب سليمان — مدرس لغة عربية أعمل مع طلاب المدارس  وأعدّ
+          المحتوى للمبتدئين والمتقدمين. أحبّ تبسيط القواعد وجعل القراءة ممتعة.
+          أقدّم دروسًا تفاعلية مع أوراق عمل وتمارين قابلة للتحميل.
+        </p>
+      </section>
+
+      <section id="services">
+        <h2>الخدمات</h2>
+        <div class="grid services">
+          <div class="service">
+            <h3>قواعد ونحو</h3>
+            <p class="muted">شرح مبسّط، أمثلة وتمارين مع متابعة تقدم الطالب.</p>
+          </div>
+          <div class="service">
+            <h3>تعبير ومحادثة</h3>
+            <p class="muted">تحسين الأسلوب اللغوي والنطق، محادثات تفاعلية.</p>
+          </div>
+          <div class="service">
+            <h3>تحضير للامتحانات</h3>
+            <p class="muted">
+              خطة مراجعة وملاحظة نقاط الضعف وتقوية المهارات المطلوبة.
+            </p>
+          </div>
+          <div class="service">
+            <h3>دروس خاصة للأطفال</h3>
+            <p class="muted">محتوى مبسّط وألعاب تعليمية لتحفيز الأطفال.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="lessons">
+        <h2>أمثلة لدروس جاهزة</h2>
+        <div class="grid lessons">
+          <div class="lesson">
+            <h4>درس: جملة الفعل والاسم</h4>
+            <p class="muted">
+              مدة 45 دقيقة — تمارين تطبيقية ونموذج اختبارات قصيرة.
+            </p>
+            <div style="margin-top: 10px">
+              <button onclick="book('جملة الفعل والاسم')">
+                احجز هذا الدرس
+              </button>
+            </div>
+          </div>
+          <div class="lesson">
+            <h4>درس: أسرار النحو للمبتدئين</h4>
+            <p class="muted">سلسلة من 4 دروس تشرح أساسيات النحو بطريقة سهلة.</p>
+            <div style="margin-top: 10px">
+              <button onclick="book('أسرار النحو للمبتدئين')">
+                احجز هذا الدرس
+              </button>
+            </div>
+          </div>
+          <div class="lesson">
+            <h4>درس: تحسين التعبير الكتابي</h4>
+            <p class="muted">تدريبات على كتابة الفقرات والتلخيص.</p>
+            <div style="margin-top: 10px">
+              <button onclick="book('تحسين التعبير الكتابي')">
+                احجز هذا الدرس
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>الأسعار</h2>
+        <div class="grid pricing">
+          <div class="price">
+            <h3>جلسة تجريبية</h3>
+            <p style="font-size: 20px; font-weight: 700">50 ج.م</p>
+            <p class="muted">40 دقيقة لتقييم المستوى</p>
+            <div style="margin-top: 10px">
+              <button onclick="book('جلسة تجريبية')">احجز</button>
+            </div>
+          </div>
+          <div class="price">
+            <h3>جلسة مفردة</h3>
+            <p style="font-size: 20px; font-weight: 700">120 ج.م</p>
+            <p class="muted">60 دقيقة مع واجب منزلي</p>
+            <div style="margin-top: 10px">
+              <button onclick="book('جلسة مفردة')">احجز</button>
+            </div>
+          </div>
+          <div class="price">
+            <h3>باقات شهرية</h3>
+            <p style="font-size: 20px; font-weight: 700">900 ج.م</p>
+            <p class="muted">8 جلسات — خصم للدفعات الشهرية</p>
+            <div style="margin-top: 10px">
+              <button onclick="book('باقات شهرية')">احجز</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>تواصل / احجز درس</h2>
+        <div class="contact-grid">
+          <div>
+            <form id="contactForm" onsubmit="return submitForm(event)">
+              <label for="name">الاسم</label>
+              <input id="name" name="name" required placeholder="اكتب اسمك" />
+
+              <label for="email">البريد الإلكتروني</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="example@mail.com"
+              />
+
+              <label for="phone">رقم الهاتف</label>
+              <input
+                id="phone"
+                name="phone"
+                required
+                placeholder="0123456789"
+              />
+
+              <label for="message">الرسالة / ملاحظات</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="أكتب إن كنت تريد درس تجريبي، مستوى، مواعيد مفضلة..."
+              ></textarea>
+
+              <button type="submit">أرسل واحتفظ بموعد</button>
+            </form>
+          </div>
+
+          <aside
+            style="
+              background: var(--card);
+              padding: 18px;
+              border-radius: 12px;
+              box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
+            "
+          >
+            <h3>معلومات التواصل</h3>
+            <p class="muted"> إيهاب سليمان — مدرس لغة عربية</p>
+            <p class="muted">
+              البريد:
+              <a href="mailto:ehabseliman55@gmail.com">ehabseliman55@gmail.com</a>
+            </p>
+            <p class="muted">
+              الهاتف: <a href="tel:+20 128 533 9657">+20 128 533 9657</a>
+            </p>
+            <hr
+              style="
+                margin: 12px 0;
+                border: none;
+                border-top: 1px solid rgba(11, 110, 79, 0.06);
+              "
+            />
+            <p class="muted">اللغة: العربية (اللهجة: فصحى مع تبسيط)</p>
+            <p class="muted">المنصة: زووم / سكايب / لقاء عبر هذا الموقع</p>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+          "
+        >
+          <div>© <strong>إيهاب سليمان</strong> — مدرس لغة عربية</div>
+          <div class="muted">
+            تم تصميم الموقع كنموذج تجريبي — للتخصيص تواصل معي
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      // Smooth scrolling for internal links
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          const id = this.getAttribute("href");
+          const el = document.querySelector(id);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      function book(name) {
+        const msg = `أريد حجز: ${name} - الرجاء التواصل لترتيب الموعد.`;
+        // prefill contact form
+        document.getElementById("message").value = msg;
+        document.getElementById("name").scrollIntoView({ behavior: "smooth" });
+        alert("تم تعبئة تفاصيل الحجز في نموذج التواصل — اكمل بياناتك و أرسل.");
+      }
+
+      function submitForm(e) {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        if (!name || !email || !phone) {
+          alert("الرجاء تعبئة الحقول المطلوبة.");
+          return false;
+        }
+        // Construct mailto as a simple backend-free submission
+        const subject = encodeURIComponent("حجز درس — " + name);
+        const body = encodeURIComponent(
+          `الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${phone}\n\n` +
+            document.getElementById("message").value
+        );
+        // Use mailto to open user's mail client (fallback)
+        window.location.href = `mailto:suleiman@example.com?subject=${subject}&body=${body}`;
+        return false;
+      }
+    </script>
+  </body>
+</html>
